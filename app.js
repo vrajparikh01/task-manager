@@ -21,7 +21,7 @@ const port = process.env.PORT || 5000;
 
 const start = async () => {
   try {
-    await connectDB("mongodb+srv://vraj:Vraj%40185@cluster0.ats7f4y.mongodb.net/TASK-MANAGER?retryWrites=true&w=majority");
+    await connectDB(process.env.MONGO_URI);
     app.listen(port, () =>
       console.log(`Server is listening on port ${port}...`)
     );
